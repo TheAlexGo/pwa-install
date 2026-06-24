@@ -138,7 +138,7 @@
 		}
 	}
 
-	
+
 	.material-button {
 		--text-color-primary: #eee;
 		--text-color-secondary: #374fc6;
@@ -266,9 +266,9 @@
 	}
 }
 
-@media (prefers-color-scheme: dark) {
-	.dialog-body{ 
-		.material-button{
+@mixin dark-common-theme {
+	.dialog-body {
+		.material-button {
 			--text-color-primary: #1B222C;
 			--text-color-secondary: #a7c7fa;
 			--background-color-primary: #a7c7fa;
@@ -276,6 +276,18 @@
 	}
 }
 
+:host([theme='dark']),
+:host([color-scheme='dark']) {
+	@include dark-common-theme;
+}
+
+@media (prefers-color-scheme: dark) {
+	:host(
+        :not([theme='light']):not([theme='dark']):not([color-scheme='light']):not([color-scheme='dark'])
+    ) {
+		@include dark-common-theme;
+	}
+}
 
 @media(hover: none) and (pointer: coarse){
 	.dialog-body .description::-webkit-scrollbar{

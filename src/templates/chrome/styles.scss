@@ -95,16 +95,33 @@
     }
 }
 
-@media (prefers-color-scheme: dark) {
-    #pwa-install-element .install-dialog{
+@mixin dark-chrome-theme {
+    #pwa-install-element .install-dialog {
         --text-color-normal: #eee;
         --background-color: #1e1e1e;
         --border-bottom-color: #404140;
         --scrollbar-background-color: #424242;
 
-        &.mobile{
+        &.mobile {
             --touch-header-color: #3f403f;
         }
+    }
+}
+
+/* Явно выбранная тёмная тема приложения */
+:host([theme='dark']) {
+    @include dark-chrome-theme;
+}
+
+/*
+ * system, отсутствующее или неизвестное значение следуют
+ * системной теме браузера.
+ */
+@media (prefers-color-scheme: dark) {
+    :host(
+        :not([theme='light']):not([theme='dark'])
+    ) {
+        @include dark-chrome-theme;
     }
 }
 

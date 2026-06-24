@@ -145,7 +145,7 @@
 
                     color: var(--text-color-description);
                 }
-                
+
             }
 
             .welcome-to-install{
@@ -484,12 +484,12 @@
 
             border: 1px solid rgb(var(--base-color) / 50%);
 
-            
+
             border-radius: 35px;
             grid-template-columns: 100px 1fr;
 
             background: color-mix(in srgb, var(--tint-color) 20%, rgb(var(--base-color) / 70%) 80%);
-            box-shadow: inset 1px 1px 1px 0 color-mix(in srgb, var(--tint-color) 20%, rgb(var(--base-color) / 25%) 80%), 
+            box-shadow: inset 1px 1px 1px 0 color-mix(in srgb, var(--tint-color) 20%, rgb(var(--base-color) / 25%) 80%),
                             inset 0px 0px 1px 1px color-mix(in srgb, var(--tint-color) 20%, rgb(var(--base-color) / 50%) 80%);
             backdrop-filter: blur(3px);
 
@@ -520,7 +520,7 @@
             .dialog-button{
                 transition: height .3s ease-in-out;
                 height: 48px;
-                
+
                 &.install{
                     border-radius: 18px;
 
@@ -697,7 +697,7 @@
                 padding-bottom: 8px;
                 padding-right: 15px;
                 margin-right: 0px;
-                
+
                 .name{
                     font-size: 13px;
                     line-height: 16px;
@@ -708,7 +708,7 @@
                 .description{
                     // padding: 16px 0px;
                     margin: 0;
-                    
+
                     // padding-top: 10px;
                     // border-bottom: 1px solid var(--border-bottom-color);
                     min-width: 100%;
@@ -740,7 +740,7 @@
                     min-height: 30px;
                     line-height: 18px;
                     background-color: transparent;
-                    
+
                     &.install{
                         // color: #FFF;
                         // background: var(--background-color-button-active);
@@ -805,7 +805,7 @@
                             #pwa-add{
                                 width: 18px;
                                 transform: none;
-                                
+
                             }
                         }
                     }
@@ -969,8 +969,8 @@ $phone-small-landscape: 667px;
 //     }
 // }
 
-@media (prefers-color-scheme: dark) {
-    #pwa-install-element{
+@mixin dark-apple-theme {
+    #pwa-install-element {
         .install-dialog.apple.dialog-body {
             --text-color-normal: #fff;
             --text-color-description: #9E9AA1;
@@ -979,24 +979,28 @@ $phone-small-landscape: 667px;
             --background-color-button-active: #454545;
             --border-bottom-color: #353535;
 
-            .dialog-button.button, .close{
-                &:active{
+            .dialog-button.button,
+            .close {
+                &:active {
                     filter: brightness(105%);
-                    .button-text{
-                        filter:brightness(90%)
+
+                    .button-text {
+                        filter: brightness(90%);
                     }
                 }
             }
-            
-            &.desktop{
+
+            &.desktop {
                 --text-color-description: var(--text-color-normal);
-                --icon-how-to-color: #bcb8b6; 
+                --icon-how-to-color: #bcb8b6;
                 --background-color: rgb(45 45 45 / 90%);
                 --border-bottom-color: #5b5b5b;
                 --background-color-button:#6d6765;
                 --background-color-button-active: linear-gradient(0deg, rgba(59,108,200,1) 0%, rgba(66,123,250,1) 100%);
+
                 outline: 1px solid #1c1c1c;
                 color-scheme: dark;
+
                 &.aqua {
                     outline: none;
                     --border-bottom-color: rgb(142 142 142 / 65%);
@@ -1011,7 +1015,7 @@ $phone-small-landscape: 667px;
                 --border-bottom-color: rgb(84 84 88 / 65%);
 
                 --base-color: 50 50 50;
-                
+
                 border-color: rgb(var(--base-color) / 30%);
 
                 .close {
@@ -1020,5 +1024,17 @@ $phone-small-landscape: 667px;
                 }
             }
         }
+    }
+}
+
+:host([theme='dark']) {
+    @include dark-apple-theme;
+}
+
+@media (prefers-color-scheme: dark) {
+    :host(
+        :not([theme='light']):not([theme='dark'])
+    ) {
+        @include dark-apple-theme;
     }
 }

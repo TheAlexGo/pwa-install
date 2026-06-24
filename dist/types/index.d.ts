@@ -1,5 +1,5 @@
 import { LitElement, PropertyValues } from 'lit';
-import { IRelatedApp, PWAInstallAttributes } from './types/types.js';
+import { IRelatedApp, PWAInstallAttributes, PWAInstallTheme } from './types/types.js';
 export declare class PWAInstallElement extends LitElement {
     manifestUrl: string;
     icon: string;
@@ -17,6 +17,7 @@ export declare class PWAInstallElement extends LitElement {
     disableClose: boolean;
     disableFallback: boolean;
     useLocalStorage: boolean;
+    theme: PWAInstallTheme;
     styles: Record<string, string>;
     static get styles(): CSSStyleSheet[];
     externalPromptEvent: BeforeInstallPromptEvent | null;

@@ -157,6 +157,16 @@
             },
             {
               "kind": "field",
+              "name": "theme",
+              "type": {
+                "text": "PWAInstallTheme"
+              },
+              "default": "'system'",
+              "attribute": "theme",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "externalPromptEvent",
               "type": {
                 "text": "BeforeInstallPromptEvent | null"
@@ -454,6 +464,14 @@
               },
               "default": "false",
               "fieldName": "useLocalStorage"
+            },
+            {
+              "name": "theme",
+              "type": {
+                "text": "PWAInstallTheme"
+              },
+              "default": "'system'",
+              "fieldName": "theme"
             },
             {
               "name": "styles",

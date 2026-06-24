@@ -1,9 +1,10 @@
 import { LitElement } from 'lit';
-import { ManifestScreenshot } from '../types/types';
+import { ManifestScreenshot, PWAInstallTheme } from '../types/types';
 export default class PWAGalleryElement extends LitElement {
     screenshots: ManifestScreenshot[];
     theme: 'default' | 'apple_desktop' | 'apple_mobile';
     rtl: boolean;
+    colorScheme: PWAInstallTheme;
     static get styles(): CSSStyleSheet;
     private getScrollElements;
     private findCurrentItem;

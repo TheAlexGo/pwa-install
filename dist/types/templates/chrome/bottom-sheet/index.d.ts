@@ -1,4 +1,5 @@
 import { LitElement } from 'lit';
+import { PWAInstallTheme } from '../../../types/types';
 type IProps = {
     name: string;
     description: string;
@@ -17,6 +18,7 @@ export default class PWABottomSheetElement extends LitElement {
     toggleHowTo: {
         handleEvent: () => void;
     };
+    colorScheme: PWAInstallTheme;
     private _callInstall;
     private _callHide;
     private bindedElement;

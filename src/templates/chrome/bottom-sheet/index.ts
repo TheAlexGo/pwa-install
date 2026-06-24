@@ -1,5 +1,6 @@
 import { LitElement, html } from 'lit';
 import { property, customElement } from 'lit/decorators.js';
+import { PWAInstallTheme } from '../../../types/types';
 
 import stylesCommon from '../styles-common.scss'
 import styles from './styles-bottom-sheet.scss';
@@ -32,12 +33,13 @@ export default class PWABottomSheetElement extends LitElement {
 	@property({type: Boolean}) fallback = false;
 	@property({type: Boolean}) howToRequested = false;
 	@property({type: Object}) toggleHowTo = {handleEvent: () => {}};
+	@property({type: String, attribute: 'color-scheme', reflect: true}) colorScheme: PWAInstallTheme = 'system';
 
 	private _callInstall = () => {
 		if (this.fallback) {
 			this.toggleHowTo.handleEvent();
 			setTimeout(() => this.setupAppearence(true), 210);
-			
+
 			return;
 		}
 		this.install.handleEvent();
@@ -58,7 +60,7 @@ export default class PWABottomSheetElement extends LitElement {
 
 		let dragOffset = 0;
 		const bounceOffset = 35;
-		
+
 		const bottomSize = infoElement.offsetHeight + infoElement.offsetTop;
 
 		const getYCoord = (e: MouseEvent | TouchEvent): number => {
@@ -87,7 +89,7 @@ export default class PWABottomSheetElement extends LitElement {
 
 			if (window.innerHeight - getYCoord(e)  > element.clientHeight / 2.5) {
 				closeDragElement(e, window.innerHeight - element.clientHeight);
-				
+
 				try {
 					!this.howToRequested && Utils.eventGallery((this.getRootNode() as ShadowRoot).host);
 				} catch (e) {}
@@ -105,7 +107,7 @@ export default class PWABottomSheetElement extends LitElement {
 			if (this.disableClose && window.innerHeight - currentY < 70) {
 				return
 			}
-			
+
 			if (currentY <= (window.innerHeight - element.clientHeight + dragOffset)) {
 				return
 			}
@@ -174,7 +176,7 @@ export default class PWABottomSheetElement extends LitElement {
 			this.bindedElement.touchElement.removeEventListener('mousedown', this.bindedElement.listener);
 			this.bindedElement.touchElement.removeEventListener('touchstart', this.bindedElement.listener);
 		}
-		
+
 		this.bindedElement = this.dragMobileSheet(
 			this.parentElement,
 			this.shadowRoot?.querySelector('.dialog-body .touch-header') as HTMLElement,

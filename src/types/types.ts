@@ -13,6 +13,8 @@ export interface IWindow extends Window {
 
 type Booleanish = 'true' | 'false';
 
+export type PWAInstallTheme = 'light' | 'dark' | 'system';
+
 export interface PWAInstallAttributes {
     ['manual-apple']?: Booleanish;
     ['manual-chrome']?: Booleanish;
@@ -23,6 +25,7 @@ export interface PWAInstallAttributes {
     name?: string;
     description?: string;
     icon?: string;
+    theme?: PWAInstallTheme;
 }
 
 export interface ManifestScreenshot extends ImageResource {

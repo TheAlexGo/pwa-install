@@ -3,7 +3,7 @@ import { localized } from '@lit/localize';
 import { property, state } from 'lit/decorators.js';
 import { changeLocale, isRTL } from './localization';
 
-import { IRelatedApp, Manifest, IWindow, PWAInstallAttributes } from './types/types';
+import { IRelatedApp, Manifest, IWindow, PWAInstallAttributes, PWAInstallTheme } from './types/types';
 
 import PWAGalleryElement from './gallery';
 import PWABottomSheetElement from './templates/chrome/bottom-sheet';
@@ -18,6 +18,7 @@ import stylesApple from './templates/apple/styles-apple.scss';
 
 import template from './templates/chrome/template';
 import templateApple from './templates/apple/template-apple';
+
 
 /**
  * @event {CustomEvent} pwa-install-success-event - App install success (Chromium/Android only)
@@ -45,6 +46,7 @@ export class PWAInstallElement extends LitElement {
 	@property({attribute: 'disable-close', type: Boolean}) disableClose = false;
 	@property({attribute: 'disable-android-fallback', type: Boolean}) disableFallback = false;
 	@property({attribute: 'use-local-storage', type: Boolean}) useLocalStorage = false;
+	@property({attribute: 'theme', reflect: true}) theme: PWAInstallTheme = 'system';
 	@property({attribute: 'styles', type: Object}) styles: Record<string, string> = {};
 
 	static get styles() {
@@ -142,7 +144,7 @@ export class PWAInstallElement extends LitElement {
 
 			if (this._howToRequested) {
 				Utils.eventInstallHowTo(this);
-			}				
+			}
         },
         passive: true
     }
@@ -184,7 +186,7 @@ export class PWAInstallElement extends LitElement {
 
 		if (this.isAppleMobilePlatform || this.isAppleDesktopPlatform) {
 			this.manualApple && this.hideDialog();
-			
+
 			if (document.readyState === 'complete') {
 				await this._triggerAppleDialog();
 			} else {
@@ -225,7 +227,7 @@ export class PWAInstallElement extends LitElement {
 			else
 				window.addEventListener('beforeinstallprompt', _promptHandler);
 		}
-		
+
 		if (!this.disableFallback && this.isAndroid && !_promptTriggered) {
 			// browsers without BeforeInstallPromptEvent
 			if (this.isAndroidFallback) {
@@ -321,7 +323,8 @@ export class PWAInstallElement extends LitElement {
 				this._isRTL,
 				this.isApple26Plus,
 				this.isAppleDesktopPlatform,
-				this.styles
+				this.styles,
+				this.theme
 			)}`;
 		else
 			return html`${template(
@@ -341,7 +344,8 @@ export class PWAInstallElement extends LitElement {
 				this._toggleHowTo,
 				this._howToRequested,
 				this.isAndroidFallback,
-				this._isRTL
+				this._isRTL,
+				this.theme
 			)}`;
 	}
 }
