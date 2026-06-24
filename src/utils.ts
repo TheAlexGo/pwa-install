@@ -71,7 +71,7 @@ export default class Utils {
     static deviceFormFactor(): 'narrow' | 'wide' {
         return window.matchMedia('(orientation: portrait)').matches? 'narrow' : 'wide';
     }
-    
+
     static isStandalone() {
 		if (window.matchMedia('(display-mode: standalone)').matches || ('standalone' in navigator && (navigator as any).standalone === true))
 			return true;
@@ -85,10 +85,10 @@ export default class Utils {
                     return relatedApps;
                 });
             } catch (e) {}
-            
+
         return [];
     }
-    
+
     static async isRelatedAppsInstalled(): Promise<boolean> {
         const _relatedApps = await this.getInstalledRelatedApps();
         return _relatedApps.length? true : false;
@@ -128,6 +128,14 @@ export default class Utils {
     static eventGallery(_element: Element) {
         _eventDispatcher(_element, 'pwa-install-gallery-event', 'App install gallery showed');
     }
+    static eventDialogShown(element: Element) {
+        _eventDispatcher(element, 'pwa-install-shown-event', 'PWA install dialog shown',
+        );
+    }
+
+    static eventDialogHidden(element: Element) {
+        _eventDispatcher(element, 'pwa-install-hidden-event', 'PWA install dialog hidden',);
+    }
 
     static normalizeManifestAssetUrls(manifest: WebAppManifest, manifestUrl: string) {
         const normalizedManifestUrl = new URL(manifestUrl, document.location.href);
@@ -145,14 +153,14 @@ export default class Utils {
 			if (!_response.ok || !_json || !Object.keys(_json))
 				throw new Error('Manifest not found');
 			this.normalizeManifestAssetUrls(_json, manifestUrl);
-        }  
-        catch(e) {}    
+        }
+        catch(e) {}
 
         icon = icon || (_json?.icons?.length ? _json?.icons![0].src : _manifest.icons?.[0].src) || '';
         name = name || (_json? _json['short_name']: _manifest['short_name']) || '';
         description = description || _json?.description || _manifest.description || '';
 		_manifest = _json || _manifest;
-        
+
         return {
             _manifest,
             icon,

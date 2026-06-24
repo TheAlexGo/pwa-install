@@ -7,5 +7,7 @@ declare const PWAInstall: ReactWebComponent<PWAInstallElement, {
     onPwaInstallAvailableEvent: string;
     onPwaInstallHowToEvent: string;
     onPwaInstallGalleryEvent: string;
+    onPwaInstallShownEvent: string;
+    onPwaInstallHiddenEvent: string;
 }>;
 export default PWAInstall;

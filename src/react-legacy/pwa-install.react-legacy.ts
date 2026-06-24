@@ -13,7 +13,9 @@ const PWAInstall = createComponent({
 	  onPwaUserChoiceResultEvent: 'pwa-user-choice-result-event',
 	  onPwaInstallAvailableEvent: 'pwa-install-available-event',
 	  onPwaInstallHowToEvent: 'pwa-install-how-to-event',
-	  onPwaInstallGalleryEvent: 'pwa-install-gallery-event'
+	  onPwaInstallGalleryEvent: 'pwa-install-gallery-event',
+	  onPwaInstallShownEvent: 'pwa-install-shown-event',
+	  onPwaInstallHiddenEvent: 'pwa-install-hidden-event',
 	}
 });
 

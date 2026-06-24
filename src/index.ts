@@ -78,6 +78,8 @@ export class PWAInstallElement extends LitElement {
 	/** @internal */
 	private _galleryRequested = false;
 	/** @internal */
+	private _wasDialogVisible = false;
+	/** @internal */
 	private _install = {
 		handleEvent: () => {
 			if (window.defferedPromptEvent) {
@@ -295,6 +297,28 @@ export class PWAInstallElement extends LitElement {
 	willUpdate(changedProperties: PropertyValues<this>) {
 		if (this.externalPromptEvent && changedProperties.has('externalPromptEvent') && typeof this.externalPromptEvent == 'object') {
 		  this._init();
+		}
+	}
+
+	protected updated(
+		changedProperties: PropertyValues<this>,
+	): void {
+		super.updated(changedProperties);
+
+		const isDialogVisible =
+			this.isInstallAvailable
+			&& !this.isDialogHidden;
+
+		if (isDialogVisible === this._wasDialogVisible) {
+			return;
+		}
+
+		this._wasDialogVisible = isDialogVisible;
+
+		if (isDialogVisible) {
+			Utils.eventDialogShown(this);
+		} else {
+			Utils.eventDialogHidden(this);
 		}
 	}
 

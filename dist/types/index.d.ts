@@ -36,6 +36,7 @@ export declare class PWAInstallElement extends LitElement {
     private _manifest;
     private _howToRequested;
     private _galleryRequested;
+    private _wasDialogVisible;
     private _install;
     install: () => void;
     private _hideDialog;
@@ -52,6 +53,7 @@ export declare class PWAInstallElement extends LitElement {
     private _requestUpdate;
     connectedCallback(): Promise<void>;
     willUpdate(changedProperties: PropertyValues<this>): void;
+    protected updated(changedProperties: PropertyValues<this>): void;
     render(): import("lit-html").TemplateResult<1>;
 }
 export { PWAInstallAttributes };

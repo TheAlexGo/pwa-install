@@ -21,6 +21,8 @@ export default class Utils {
     static eventInstallAvailable(_element: Element): void;
     static eventInstallHowTo(_element: Element): void;
     static eventGallery(_element: Element): void;
+    static eventDialogShown(element: Element): void;
+    static eventDialogHidden(element: Element): void;
     static normalizeManifestAssetUrls(manifest: WebAppManifest, manifestUrl: string): void;
     static fetchAndProcessManifest(manifestUrl: string, icon: string, name: string, description: string): Promise<{
         _manifest: WebAppManifest;
