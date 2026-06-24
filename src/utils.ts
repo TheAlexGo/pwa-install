@@ -157,7 +157,7 @@ export default class Utils {
         catch(e) {}
 
         icon = icon || (_json?.icons?.length ? _json?.icons![0].src : _manifest.icons?.[0].src) || '';
-        name = name || (_json? _json['short_name']: _manifest['short_name']) || '';
+        name = name || (_json? _json['name']: _manifest['name']) || '';
         description = description || _json?.description || _manifest.description || '';
 		_manifest = _json || _manifest;
 

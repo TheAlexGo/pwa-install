@@ -157,6 +157,16 @@
             },
             {
               "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "PWAInstallLocale"
+              },
+              "default": "'auto'",
+              "attribute": "locale",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "theme",
               "type": {
                 "text": "PWAInstallTheme"
@@ -273,6 +283,25 @@
             },
             {
               "kind": "field",
+              "name": "_localeChangeQueue",
+              "type": {
+                "text": "Promise<void>"
+              },
+              "privacy": "private",
+              "description": "Последовательно применяет изменения языка."
+            },
+            {
+              "kind": "field",
+              "name": "_requestedLocale",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "description": "Последняя запрошенная локаль, чтобы не выполнять лишнюю загрузку."
+            },
+            {
+              "kind": "field",
               "name": "install",
               "privacy": "public"
             },
@@ -290,6 +319,47 @@
               "kind": "field",
               "name": "getInstalledRelatedApps",
               "privacy": "public"
+            },
+            {
+              "kind": "method",
+              "name": "_resolveLocale",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "locale",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_applyLocale",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "locale",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_emitDialogVisibilityChange",
+              "privacy": "private"
             }
           ],
           "events": [
@@ -464,6 +534,14 @@
               },
               "default": "false",
               "fieldName": "useLocalStorage"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "PWAInstallLocale"
+              },
+              "default": "'auto'",
+              "fieldName": "locale"
             },
             {
               "name": "theme",

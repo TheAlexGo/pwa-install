@@ -1,3 +1,4 @@
+import { localized } from '@lit/localize';
 import { LitElement, html } from 'lit';
 import { property, customElement } from 'lit/decorators.js';
 import { PWAInstallTheme } from '../../../types/types';
@@ -16,6 +17,7 @@ type IProps = {
 import template from './template-bottom-sheet';
 import Utils from '../../../utils';
 
+@localized()
 export default class PWABottomSheetElement extends LitElement {
 	static get styles() {
 		return [stylesCommon, styles];

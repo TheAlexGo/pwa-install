@@ -1,5 +1,5 @@
 import { LitElement, PropertyValues } from 'lit';
-import { IRelatedApp, PWAInstallAttributes, PWAInstallTheme } from './types/types.js';
+import { IRelatedApp, PWAInstallAttributes, PWAInstallTheme, PWAInstallLocale } from './types/types.js';
 export declare class PWAInstallElement extends LitElement {
     manifestUrl: string;
     icon: string;
@@ -17,6 +17,7 @@ export declare class PWAInstallElement extends LitElement {
     disableClose: boolean;
     disableFallback: boolean;
     useLocalStorage: boolean;
+    locale: PWAInstallLocale;
     theme: PWAInstallTheme;
     styles: Record<string, string>;
     static get styles(): CSSStyleSheet[];
@@ -37,6 +38,8 @@ export declare class PWAInstallElement extends LitElement {
     private _howToRequested;
     private _galleryRequested;
     private _wasDialogVisible;
+    private _localeChangeQueue;
+    private _requestedLocale;
     private _install;
     install: () => void;
     private _hideDialog;
@@ -44,6 +47,8 @@ export declare class PWAInstallElement extends LitElement {
     hideDialog: () => void;
     showDialog: (forced?: boolean) => void;
     getInstalledRelatedApps: () => Promise<IRelatedApp[]>;
+    private _resolveLocale;
+    private _applyLocale;
     private _toggleHowTo;
     private _toggleGallery;
     private _checkPlatform;
@@ -54,6 +59,7 @@ export declare class PWAInstallElement extends LitElement {
     connectedCallback(): Promise<void>;
     willUpdate(changedProperties: PropertyValues<this>): void;
     protected updated(changedProperties: PropertyValues<this>): void;
+    private _emitDialogVisibilityChange;
     render(): import("lit-html").TemplateResult<1>;
 }
 export { PWAInstallAttributes };

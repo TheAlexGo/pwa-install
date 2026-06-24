@@ -1,9 +1,9 @@
 import { LitElement, PropertyValues, html } from 'lit';
 import { localized } from '@lit/localize';
 import { property, state } from 'lit/decorators.js';
-import { changeLocale, isRTL } from './localization';
+import { changeLocale, getLocale, isRTL } from './localization';
 
-import { IRelatedApp, Manifest, IWindow, PWAInstallAttributes, PWAInstallTheme } from './types/types';
+import { IRelatedApp, Manifest, IWindow, PWAInstallAttributes, PWAInstallTheme, PWAInstallLocale } from './types/types';
 
 import PWAGalleryElement from './gallery';
 import PWABottomSheetElement from './templates/chrome/bottom-sheet';
@@ -46,6 +46,7 @@ export class PWAInstallElement extends LitElement {
 	@property({attribute: 'disable-close', type: Boolean}) disableClose = false;
 	@property({attribute: 'disable-android-fallback', type: Boolean}) disableFallback = false;
 	@property({attribute: 'use-local-storage', type: Boolean}) useLocalStorage = false;
+	@property({attribute: 'locale', reflect: true,}) locale: PWAInstallLocale = 'auto';
 	@property({attribute: 'theme', reflect: true}) theme: PWAInstallTheme = 'system';
 	@property({attribute: 'styles', type: Object}) styles: Record<string, string> = {};
 
@@ -79,6 +80,11 @@ export class PWAInstallElement extends LitElement {
 	private _galleryRequested = false;
 	/** @internal */
 	private _wasDialogVisible = false;
+	/** Последовательно применяет изменения языка. */
+	private _localeChangeQueue: Promise<void> = Promise.resolve();
+
+	/** Последняя запрошенная локаль, чтобы не выполнять лишнюю загрузку. */
+	private _requestedLocale = '';
 	/** @internal */
 	private _install = {
 		handleEvent: () => {
@@ -136,6 +142,43 @@ export class PWAInstallElement extends LitElement {
 		return await Utils.getInstalledRelatedApps();
 	}
 
+	private _resolveLocale(locale: string): string {
+		const normalizedLocale = locale.trim();
+
+		if (!normalizedLocale || normalizedLocale === 'auto') {
+			return navigator.language;
+		}
+
+		return normalizedLocale;
+	}
+
+	private _applyLocale(locale: string): Promise<void> {
+		const requestedLocale = this._resolveLocale(locale);
+
+		if (
+			requestedLocale === this._requestedLocale
+			&& getLocale()
+		) {
+			return this._localeChangeQueue;
+		}
+
+		this._requestedLocale = requestedLocale;
+
+		/*
+         * Очередь нужна, чтобы быстрые переключения ru → en → de
+         * не завершились в неправильном порядке из-за async setLocale().
+         */
+		this._localeChangeQueue = this._localeChangeQueue
+			.catch(() => undefined)
+			.then(async () => {
+				await changeLocale(requestedLocale);
+
+				this._isRTL = isRTL();
+				this.requestUpdate();
+			});
+
+		return this._localeChangeQueue;
+	}
 	/** @internal */
 	private _toggleHowTo = {
         handleEvent: () => {
@@ -286,8 +329,7 @@ export class PWAInstallElement extends LitElement {
 	}
 
 	async connectedCallback() {
-		await changeLocale(navigator.language);
-		this._isRTL = isRTL();
+		await this._applyLocale(this.locale);
 		await this._init();
 		PWAGalleryElement.finalized;
 		PWABottomSheetElement.finalized;
@@ -305,6 +347,21 @@ export class PWAInstallElement extends LitElement {
 	): void {
 		super.updated(changedProperties);
 
+		/*
+	     * На первом render локаль уже применяется в connectedCallback().
+	     * Здесь обрабатываются последующие изменения.
+		*/
+		if (
+			changedProperties.has('locale')
+			&& changedProperties.get('locale') !== undefined
+		) {
+			void this._applyLocale(this.locale);
+		}
+
+		this._emitDialogVisibilityChange();
+	}
+
+	private _emitDialogVisibilityChange() {
 		const isDialogVisible =
 			this.isInstallAvailable
 			&& !this.isDialogHidden;
@@ -322,7 +379,7 @@ export class PWAInstallElement extends LitElement {
 		}
 	}
 
-	// firstUpdated() {
+// firstUpdated() {
 	// 	return;
 	// }
 
