@@ -302,6 +302,34 @@
             },
             {
               "kind": "field",
+              "name": "_isDialogExplicitlyShown",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Диалог был явно открыт через showDialog()."
+            },
+            {
+              "kind": "field",
+              "name": "_isManualMode",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_isDialogVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "install",
               "privacy": "public"
             },
@@ -355,6 +383,16 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "_initialize",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
             },
             {
               "kind": "method",

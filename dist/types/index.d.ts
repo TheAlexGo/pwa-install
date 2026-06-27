@@ -40,6 +40,9 @@ export declare class PWAInstallElement extends LitElement {
     private _wasDialogVisible;
     private _localeChangeQueue;
     private _requestedLocale;
+    private _isDialogExplicitlyShown;
+    private get _isManualMode();
+    private get _isDialogVisible();
     private _install;
     install: () => void;
     private _hideDialog;
@@ -56,6 +59,7 @@ export declare class PWAInstallElement extends LitElement {
     private _checkInstallAvailable;
     private _init;
     private _requestUpdate;
+    private _initialize;
     connectedCallback(): Promise<void>;
     willUpdate(changedProperties: PropertyValues<this>): void;
     protected updated(changedProperties: PropertyValues<this>): void;

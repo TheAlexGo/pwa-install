@@ -85,6 +85,25 @@ export class PWAInstallElement extends LitElement {
 
 	/** Последняя запрошенная локаль, чтобы не выполнять лишнюю загрузку. */
 	private _requestedLocale = '';
+	/** Диалог был явно открыт через showDialog(). */
+	private _isDialogExplicitlyShown = false;
+	private get _isManualMode(): boolean {
+		if (
+			this.isAppleMobilePlatform
+			|| this.isAppleDesktopPlatform
+		) {
+			return this.manualApple;
+		}
+
+		return this.manualChrome;
+	}
+	private get _isDialogVisible(): boolean {
+		return (
+			this.isInstallAvailable && !this.isDialogHidden && (
+				!this._isManualMode || this._isDialogExplicitlyShown
+			)
+		);
+	}
 	/** @internal */
 	private _install = {
 		handleEvent: () => {
@@ -115,6 +134,7 @@ export class PWAInstallElement extends LitElement {
 	/** @internal */
 	private _hideDialog = {
 		handleEvent: () => {
+			this._isDialogExplicitlyShown = false;
 			this.isDialogHidden = true;
 			Utils.setStorageFlag('pwa-hide-install', true, this.useLocalStorage);
 			this.requestUpdate();
@@ -131,9 +151,12 @@ export class PWAInstallElement extends LitElement {
 		this._hideDialog.handleEvent();
 	}
 	public showDialog = (forced = false) => {
+		this._isDialogExplicitlyShown = true;
 		this.isDialogHidden = false;
-		if (forced)
+
+		if (forced) {
 			this.isInstallAvailable = true;
+		}
 		Utils.setStorageFlag('pwa-hide-install', false, this.useLocalStorage);
 		this.requestUpdate();
 	}
@@ -230,8 +253,6 @@ export class PWAInstallElement extends LitElement {
 			return;
 
 		if (this.isAppleMobilePlatform || this.isAppleDesktopPlatform) {
-			this.manualApple && this.hideDialog();
-
 			if (document.readyState === 'complete') {
 				await this._triggerAppleDialog();
 			} else {
@@ -244,7 +265,6 @@ export class PWAInstallElement extends LitElement {
 
 		let _promptTriggered = false;
 		if (!this.disableChrome && window.BeforeInstallPromptEvent) {
-			this.manualChrome && this.hideDialog();
 			const _promptHandler = (e: BeforeInstallPromptEvent) => {
 				window.defferedPromptEvent = e;
 				e.preventDefault();
@@ -328,12 +348,25 @@ export class PWAInstallElement extends LitElement {
 		this.requestUpdate();
 	}
 
+	private async _initialize(): Promise<void> {
+		try {
+			await this._applyLocale(this.locale);
+			await this._init();
+
+			PWAGalleryElement.finalized;
+			PWABottomSheetElement.finalized;
+		} catch (error) {
+			console.error(
+				'pwa-install: initialization failed',
+				error,
+			);
+		}
+	}
+
 	async connectedCallback() {
-		await this._applyLocale(this.locale);
-		await this._init();
-		PWAGalleryElement.finalized;
-		PWABottomSheetElement.finalized;
 		super.connectedCallback();
+
+		void this._initialize();
 	}
 
 	willUpdate(changedProperties: PropertyValues<this>) {
@@ -347,14 +380,7 @@ export class PWAInstallElement extends LitElement {
 	): void {
 		super.updated(changedProperties);
 
-		/*
-	     * На первом render локаль уже применяется в connectedCallback().
-	     * Здесь обрабатываются последующие изменения.
-		*/
-		if (
-			changedProperties.has('locale')
-			&& changedProperties.get('locale') !== undefined
-		) {
+		if (changedProperties.has('locale')) {
 			void this._applyLocale(this.locale);
 		}
 
@@ -363,8 +389,7 @@ export class PWAInstallElement extends LitElement {
 
 	private _emitDialogVisibilityChange() {
 		const isDialogVisible =
-			this.isInstallAvailable
-			&& !this.isDialogHidden;
+			this._isDialogVisible;
 
 		if (isDialogVisible === this._wasDialogVisible) {
 			return;
@@ -395,7 +420,7 @@ export class PWAInstallElement extends LitElement {
 				this.manualHowTo,
 				this.icon, 
 				this._manifest,
-				this.isInstallAvailable && !this.isDialogHidden,
+				this._isDialogVisible,
 				this._hideDialogUser,
 				this._toggleHowTo,
 				this._howToRequested || this.manualHowTo,
@@ -417,7 +442,7 @@ export class PWAInstallElement extends LitElement {
 				this.disableClose,
 				this.icon, 
 				this._manifest,
-				this.isInstallAvailable && !this.isDialogHidden,
+				this._isDialogVisible,
 				this._hideDialogUser,
 				this._install,
 				this._toggleGallery,
